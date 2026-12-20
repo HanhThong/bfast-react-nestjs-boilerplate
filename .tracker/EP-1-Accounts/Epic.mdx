@@ -1,0 +1,22 @@
+## Problem
+Every project generated from the template needs people to have an account before they can use it, and today each new project starts with none. Teams rebuild registration, sign-in and sessions from scratch on every project, in three backend languages, and get the security details wrong in different ways each time.
+
+## Goals
+- A visitor can register with a username and password and is signed in at once.
+- A registered user can sign in, stay signed in across page reloads, and sign out.
+- A signed-in user can see their profile, change their display name and change their password.
+- Sign-in resists password guessing: the same error for a wrong password and an unknown username, and a lock-out after repeated failures.
+- The three backends (NestJS, Spring Boot, Django) behave identically and pass one shared contract test suite.
+
+## Non-goals
+- Email addresses, email verification and password reset: accounts have a username only in v1.
+- Sign-in with Google or another identity provider, passkeys and two-factor authentication.
+- Roles and permissions.
+- Deleting an account.
+
+## Scope
+- Registration
+- Sign-in and staying signed in
+- Sign-out
+- The user's own profile
+- Changing the password

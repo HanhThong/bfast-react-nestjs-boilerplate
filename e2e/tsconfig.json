@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "erasableSyntaxOnly": true
+  },
+  "include": ["*.ts", "api/**/*.ts", "data/**/*.ts", "fixtures/**/*.ts", "pages/**/*.ts", "support/**/*.ts", "tests/**/*.ts"]
+}

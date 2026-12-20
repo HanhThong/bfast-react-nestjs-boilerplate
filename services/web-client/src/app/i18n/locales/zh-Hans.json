@@ -1,0 +1,80 @@
+{
+  "action": {
+    "busy": "请稍候…",
+    "hide": "隐藏密码",
+    "show": "显示密码",
+    "signIn": "登录",
+    "signOut": "退出登录",
+    "signUp": "创建账号"
+  },
+  "errors": {
+    "INTERNAL_ERROR": "服务器出现问题，请重试。",
+    "INVALID_CREDENTIALS": "用户名或密码错误。",
+    "INVALID_REFRESH_TOKEN": "会话已过期，请重新登录。",
+    "NETWORK": "无法连接。请检查网络后重试。",
+    "NOT_FOUND": "找不到你要的内容。",
+    "TOO_MANY_LOGIN_ATTEMPTS": "尝试次数过多，请 15 分钟后再试。",
+    "UNAUTHORIZED": "请登录以继续。",
+    "UNKNOWN": "出现问题，请重试。",
+    "USERNAME_TAKEN": "该用户名已被使用。",
+    "VALIDATION_FAILED": "请检查标出的字段。",
+    "WRONG_PASSWORD": "当前密码不正确。"
+  },
+  "field": {
+    "confirm": "确认密码",
+    "name": "显示名称",
+    "nameHint": "用于问候你的名字",
+    "password": "密码",
+    "passwordHint": "至少 8 个字符",
+    "username": "用户名",
+    "usernameHint": "3–32 个字符：a–z、0–9、点和下划线"
+  },
+  "home": {
+    "displayName": "显示名称",
+    "emptyBody": "应用的第一个功能将显示在这里。",
+    "emptyTitle": "这里还没有内容",
+    "greeting": "欢迎，{{name}}",
+    "loadingProfile": "正在加载个人资料…",
+    "profile": "个人资料",
+    "subtitle": "你已登录。",
+    "title": "首页",
+    "username": "用户名"
+  },
+  "lang": {
+    "label": "语言"
+  },
+  "menu": {
+    "account": "账号",
+    "settings": "设置"
+  },
+  "session": {
+    "ended": "会话已过期，请重新登录。",
+    "restoring": "正在恢复会话…"
+  },
+  "signIn": {
+    "continue": "请登录以继续。",
+    "noAccount": "还没有账号？",
+    "subtitle": "欢迎回来。",
+    "title": "登录",
+    "toSignUp": "注册"
+  },
+  "signOut": {
+    "done": "你已退出登录。"
+  },
+  "signUp": {
+    "haveAccount": "已有账号？",
+    "title": "创建账号",
+    "toSignIn": "登录"
+  },
+  "valid": {
+    "mismatch": "两次输入的密码不一致。",
+    "nameLong": "不能超过 100 个字符。",
+    "nameRequired": "请输入显示名称。",
+    "passwordLong": "不能超过 128 个字符。",
+    "passwordRequired": "请输入密码。",
+    "passwordShort": "至少需要 8 个字符。",
+    "usernameChars": "只能使用 a–z、0–9、点和下划线。",
+    "usernameLength": "长度须为 3–32 个字符。",
+    "usernameRequired": "请输入用户名。"
+  }
+}

@@ -1,0 +1,112 @@
+name: bfast-react-nestjs
+
+# Publishes no port by itself: docker-compose.dev.yaml does for development, and
+# docker-compose.agent.yaml for the environments BFAST starts.
+
+# The Node services run from the pnpm workspace at the project root, bind-mounted at /workspace. Their node_modules
+# live in volumes, so the containers (Linux, musl) never share native binaries with the host's own install.
+x-node-workspace: &node-workspace
+  # Built on every `up`, after asking the registry for the newest Node 26; with nothing new, the build is all cache.
+  build:
+    context: .local/node
+    pull: true
+  pull_policy: build
+  # Named after the compose project, so the development stack and BFAST's environments never overwrite each other's.
+  image: ${COMPOSE_PROJECT_NAME}-node:dev
+  # The image's own user (uid 1000), so what a service writes into the project (dist/, a generated file) belongs to the
+  # developer on a Linux host rather than to root.
+  user: node
+  volumes:
+    - .:/workspace
+    - workspace_node_modules:/workspace/node_modules
+    - app_service_node_modules:/workspace/services/app-service/node_modules
+    - web_client_node_modules:/workspace/services/web-client/node_modules
+
+x-node-env: &node-env
+  # Only the workspace service installs; a service checking its dependencies before each run would race it.
+  pnpm_config_verify_deps_before_run: "false"
+
+services:
+  postgres:
+    image: postgres:18.4-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bfast_react_nestjs}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # The stack's only way in: it sends /api to app-service.
+  nginx:
+    # The newest release, asked for on every `up`.
+    image: nginx:alpine
+    pull_policy: always
+    restart: unless-stopped
+    volumes:
+      - ./.local/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+  # Installs the pnpm workspace into the volumes, then exits. The Node services wait for it and never install
+  # themselves. After changing a dependency: `pnpm install` on the host to update the lockfile, then
+  # `docker compose up -d workspace` and restart the services.
+  workspace:
+    <<: *node-workspace
+    # Root only to hand the fresh volumes to `node`; the install itself runs as `node`.
+    user: root
+    working_dir: /workspace
+    environment:
+      pnpm_config_store_dir: /workspace/node_modules/.pnpm-store
+      # Volumes from an older layout are replaced rather than asked about.
+      pnpm_config_confirm_modules_purge: "false"
+    command: sh -c "chown node:node /workspace/node_modules /workspace/services/*/node_modules && exec su-exec node pnpm install --frozen-lockfile"
+  # The API, in watch mode on the bind-mounted workspace. It never migrates on boot: its command runs the
+  # migrations first, then starts it.
+  app-service:
+    <<: *node-workspace
+    restart: unless-stopped
+    working_dir: /workspace/services/app-service
+    command: sh -c "pnpm migration:run && pnpm start:dev"
+    environment:
+      <<: *node-env
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      DB_NAME: ${POSTGRES_DB:-bfast_react_nestjs}
+      # Development only: app-service refuses this value when NODE_ENV is production.
+      JWT_SECRET: ${JWT_SECRET:-dev-only-jwt-secret-do-not-use-in-production}
+    depends_on:
+      workspace:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+  # Vite's dev server on the bind-mounted workspace, served by nginx at /. The same `pnpm dev` also runs on the host.
+  web-client:
+    <<: *node-workspace
+    restart: unless-stopped
+    working_dir: /workspace/services/web-client
+    command: pnpm dev --host 0.0.0.0 --port 5173
+    environment:
+      <<: *node-env
+    depends_on:
+      workspace:
+        condition: service_completed_successfully
+
+volumes:
+  postgres_data:
+  workspace_node_modules:
+  app_service_node_modules:
+  web_client_node_modules:

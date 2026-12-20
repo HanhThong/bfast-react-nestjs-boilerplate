@@ -1,0 +1,11 @@
+## Preconditions
+None.
+
+## Steps
+1. Call `POST /api/auth/register` with each username of the test data, a display name and a valid password.
+
+## Expected result
+Every call answers 400 with the code `VALIDATION_FAILED`.
+
+## Test data
+Usernames `ab`, 33 times `a`, `emma wilson`, `emma-wilson`.

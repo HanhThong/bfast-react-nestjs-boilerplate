@@ -1,0 +1,15 @@
+**As a** visitor
+**I want** to create an account with a username and a password
+**So that** I can use the app as myself
+
+## Behaviour
+- The sign-up page asks for a username, a display name, and the password typed twice.
+- The form checks every rule before anything is sent and shows each error under its field.
+- When the account is created, the visitor is signed in and lands on the home page.
+- The username is stored in lower case, so `Emma` and `emma` are the same username.
+
+## Edge cases
+- The username is taken, whatever the letter case.
+- The visitor presses Sign up twice while the first request is still running.
+- The account is created but signing in afterwards fails: the visitor is sent to the sign-in page with the username filled in.
+- A signed-in user opens the sign-up page: they are sent to the home page.

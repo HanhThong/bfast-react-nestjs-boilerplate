@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Build output
+dist/
+target/
+__pycache__/
+*.tsbuildinfo
+
+# Tests
+coverage/
+services/*/test-results/
+.pytest_cache/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+*.log
+.DS_Store
+.idea/
+
+# Playwright's output. BFAST copies each run's evidence into .bfast/test-results/, which is committed.
+e2e/test-results/
+e2e/playwright-report/
+e2e/evidence/

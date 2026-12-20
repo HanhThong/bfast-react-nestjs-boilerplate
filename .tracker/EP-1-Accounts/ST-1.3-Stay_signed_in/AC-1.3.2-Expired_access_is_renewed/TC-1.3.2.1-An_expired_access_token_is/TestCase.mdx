@@ -1,0 +1,9 @@
+## Preconditions
+An account made through the API. The test answers the first profile request itself with 401 `UNAUTHORIZED`, as the API answers an expired access token; every other request reaches the API.
+
+## Steps
+1. Open the sign-in page.
+2. Sign in with the account.
+
+## Expected result
+The web renews the session once (`POST /api/auth/refresh`), asks for the profile again, and the home page greets the account.

@@ -1,0 +1,13 @@
+**As a** signed-in user
+**I want** to stay signed in while I use the app and when I reload the page
+**So that** I do not have to type my password again and again
+
+## Behaviour
+- Reloading the page or opening the app again keeps the user signed in for up to 30 days of inactivity.
+- When the short-lived access expires, it is renewed in the background and the user notices nothing.
+- While the session is being restored, a loading screen shows instead of the sign-in page.
+
+## Edge cases
+- Several requests find the access expired at the same moment: the session is renewed once, not once per request.
+- A stolen, already used renewal token comes back: the whole session ends, for the thief and the owner.
+- The session can no longer be renewed: the user is sent to the sign-in page.

@@ -1,0 +1,80 @@
+{
+  "action": {
+    "busy": "Veuillez patienter…",
+    "hide": "Masquer le mot de passe",
+    "show": "Afficher le mot de passe",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "signUp": "Créer un compte"
+  },
+  "errors": {
+    "INTERNAL_ERROR": "Un problème est survenu de notre côté. Veuillez réessayer.",
+    "INVALID_CREDENTIALS": "Nom d’utilisateur ou mot de passe incorrect.",
+    "INVALID_REFRESH_TOKEN": "Votre session a expiré. Veuillez vous reconnecter.",
+    "NETWORK": "Connexion impossible. Vérifiez votre réseau et réessayez.",
+    "NOT_FOUND": "Nous n’avons pas trouvé ce que vous cherchez.",
+    "TOO_MANY_LOGIN_ATTEMPTS": "Trop de tentatives. Réessayez dans 15 minutes.",
+    "UNAUTHORIZED": "Connectez-vous pour continuer.",
+    "UNKNOWN": "Une erreur s’est produite. Veuillez réessayer.",
+    "USERNAME_TAKEN": "Ce nom d’utilisateur est déjà pris.",
+    "VALIDATION_FAILED": "Vérifiez les champs signalés.",
+    "WRONG_PASSWORD": "Le mot de passe actuel est incorrect."
+  },
+  "field": {
+    "confirm": "Confirmer le mot de passe",
+    "name": "Nom affiché",
+    "nameHint": "Le nom utilisé pour vous saluer",
+    "password": "Mot de passe",
+    "passwordHint": "Au moins 8 caractères",
+    "username": "Nom d’utilisateur",
+    "usernameHint": "3 à 32 caractères : a–z, 0–9, point, tiret bas"
+  },
+  "home": {
+    "displayName": "Nom affiché",
+    "emptyBody": "La première fonctionnalité de votre application s’affichera ici.",
+    "emptyTitle": "Rien pour l’instant",
+    "greeting": "Bienvenue, {{name}}",
+    "loadingProfile": "Chargement du profil…",
+    "profile": "Profil",
+    "subtitle": "Vous êtes connecté.",
+    "title": "Accueil",
+    "username": "Nom d’utilisateur"
+  },
+  "lang": {
+    "label": "Langue"
+  },
+  "menu": {
+    "account": "Compte",
+    "settings": "Paramètres"
+  },
+  "session": {
+    "ended": "Votre session a expiré. Veuillez vous reconnecter.",
+    "restoring": "Restauration de votre session…"
+  },
+  "signIn": {
+    "continue": "Connectez-vous pour continuer.",
+    "noAccount": "Pas encore de compte ?",
+    "subtitle": "Bon retour parmi nous.",
+    "title": "Se connecter",
+    "toSignUp": "S’inscrire"
+  },
+  "signOut": {
+    "done": "Vous êtes déconnecté."
+  },
+  "signUp": {
+    "haveAccount": "Vous avez déjà un compte ?",
+    "title": "Créer un compte",
+    "toSignIn": "Se connecter"
+  },
+  "valid": {
+    "mismatch": "Les mots de passe ne correspondent pas.",
+    "nameLong": "100 caractères maximum.",
+    "nameRequired": "Saisissez un nom affiché.",
+    "passwordLong": "128 caractères maximum.",
+    "passwordRequired": "Saisissez un mot de passe.",
+    "passwordShort": "Au moins 8 caractères.",
+    "usernameChars": "Uniquement a–z, 0–9, point et tiret bas.",
+    "usernameLength": "Entre 3 et 32 caractères.",
+    "usernameRequired": "Saisissez un nom d’utilisateur."
+  }
+}

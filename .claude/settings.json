@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.tracker/**/metadata.yaml)",
+      "Read(./.tracker/**/history.md)"
+    ]
+  }
+}

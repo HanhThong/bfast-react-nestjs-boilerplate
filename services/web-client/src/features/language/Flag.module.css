@@ -1,0 +1,47 @@
+/* SVG, not emoji: Windows shows no emoji flags. */
+.flag {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--flag) center / cover no-repeat;
+  box-shadow: 0 0 0 1px rgb(16 24 40 / 12%);
+}
+
+.large {
+  width: 22px;
+  height: 16px;
+}
+
+.vi {
+  --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='30' height='20' fill='%23da251d'/%3E%3Cpolygon points='15.00,4.50 16.35,8.65 20.71,8.65 17.18,11.21 18.53,15.35 15.00,12.79 11.47,15.35 12.82,11.21 9.29,8.65 13.65,8.65' fill='%23ff0'/%3E%3C/svg%3E");
+}
+
+.en {
+  --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='60' height='30' fill='%23012169'/%3E%3Cpath d='M0 0l60 30M60 0 0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30M60 0 0 30' stroke='%23c8102e' stroke-width='2.4'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23c8102e' stroke-width='6'/%3E%3C/svg%3E");
+}
+
+.fr {
+  --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='3' height='2' fill='%23ed2939'/%3E%3Crect width='2' height='2' fill='%23fff'/%3E%3Crect width='1' height='2' fill='%23002395'/%3E%3C/svg%3E");
+}
+
+.id {
+  --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='3' height='2' fill='%23fff'/%3E%3Crect width='3' height='1' fill='%23ce1126'/%3E%3C/svg%3E");
+}
+
+.ja {
+  --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='3' height='2' fill='%23fff'/%3E%3Ccircle cx='1.5' cy='1' r='.6' fill='%23bc002d'/%3E%3C/svg%3E");
+}
+
+.ko {
+  --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='36' height='24' fill='%23fff'/%3E%3Ccircle cx='18' cy='12' r='6' fill='%23cd2e3a'/%3E%3Cpath d='M12.6 14.6a3 3 0 0 0 5.4-2.6 3 3 0 0 1 5.4-2.6A6 6 0 0 1 12.6 14.6z' fill='%230047a0'/%3E%3Cg stroke='%23000' stroke-width='1'%3E%3Cpath d='M6 6.5l3-4.5M7.4 7.4l3-4.5M8.8 8.3l3-4.5'/%3E%3Cpath d='M24.2 15.7l3 4.5M25.6 14.8l3 4.5M27 13.9l3 4.5'/%3E%3Cpath d='M24.2 8.3l3-4.5M25.6 9.2l3-4.5M27 10.1l3-4.5'/%3E%3Cpath d='M6 17.5l3 4.5M7.4 16.6l3 4.5M8.8 15.7l3 4.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.zh-Hans {
+  --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='30' height='20' fill='%23de2910'/%3E%3Cpolygon points='5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07' fill='%23ffde00'/%3E%3Cpolygon points='10.39,1.08 10.33,1.80 11.00,2.09 10.29,2.25 10.22,2.97 9.85,2.35 9.14,2.52 9.62,1.97 9.25,1.34 9.91,1.63' fill='%23ffde00'/%3E%3Cpolygon points='12.72,3.31 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.98 11.73,4.27 11.01,4.14 11.66,3.82 11.56,3.10 12.07,3.62' fill='%23ffde00'/%3E%3Cpolygon points='12.94,6.66 12.37,7.11 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13 11.04,6.72 11.76,6.70 11.97,6.00 12.21,6.68' fill='%23ffde00'/%3E%3Cpolygon points='10.36,8.07 10.32,8.79 11.00,9.05 10.30,9.24 10.26,9.97 9.86,9.36 9.16,9.54 9.62,8.98 9.22,8.37 9.90,8.63' fill='%23ffde00'/%3E%3C/svg%3E");
+}
+
+.th {
+  --flag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='9' height='6' fill='%23a51931'/%3E%3Crect y='1' width='9' height='4' fill='%23f4f5f8'/%3E%3Crect y='2' width='9' height='2' fill='%232d2a4a'/%3E%3C/svg%3E");
+}

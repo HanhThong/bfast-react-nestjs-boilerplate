@@ -1,0 +1,10 @@
+## Preconditions
+An account signed in through the API.
+
+## Steps
+1. Call `PUT /api/users/me/password` with the current password and `Lotus-Pond-2027`.
+2. Sign in with the new password.
+3. Sign in with the old password.
+
+## Expected result
+The change answers 204. Signing in with the new password answers 200; with the old one, 401 `INVALID_CREDENTIALS`.

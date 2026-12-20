@@ -1,0 +1,8 @@
+# BFAST ticket metadata — rewritten by the extension on every change.
+
+id: TC-1.1.4.2
+title: The API refuses a password outside 8–128 characters
+status: done
+createdBy: Hanh Thong
+createdAt: 2026-12-19T15:23:46.388Z
+updatedAt: 2026-12-19T15:57:54.947Z

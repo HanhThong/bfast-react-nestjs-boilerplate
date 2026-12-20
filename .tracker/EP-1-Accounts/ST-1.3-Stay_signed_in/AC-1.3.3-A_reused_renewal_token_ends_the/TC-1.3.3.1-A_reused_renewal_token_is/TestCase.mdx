@@ -1,0 +1,11 @@
+## Preconditions
+An account made through the API.
+
+## Steps
+1. Sign in through the API as the mobile app, keeping refresh token A.
+2. Renew with A: keep the new refresh token B.
+3. Renew with A again.
+4. Renew with B.
+
+## Expected result
+Step 2 answers 200. Steps 3 and 4 answer 401 with the code `INVALID_REFRESH_TOKEN`.

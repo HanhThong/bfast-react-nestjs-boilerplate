@@ -1,0 +1,35 @@
+.alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.alert svg {
+  margin-top: 2px;
+}
+
+.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-weight: 500;
+}
+
+.info {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.success {
+  background: var(--success-soft);
+  color: var(--success);
+}

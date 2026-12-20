@@ -1,0 +1,47 @@
+---
+title: Sign in
+style: sequence-diagram
+createdBy: Hanh Thong
+createdAt: 2026-12-19T15:23:46.388Z
+updatedAt: 2026-12-19T15:23:46.388Z
+---
+
+Signing in on the web with a username and password, from the sign-in form to the home page.
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant W as web-client
+    participant A as app-service
+    participant DB as Postgres
+
+    U->>W: Type username and password, press Sign in
+    W->>A: POST /auth/login { username, password }
+    A->>DB: Count failed attempts for (username, IP) in the last 15 minutes
+    alt 5 or more failures
+        A-->>W: 429 { code: TOO_MANY_LOGIN_ATTEMPTS }
+        W-->>U: "Too many attempts, try again later"
+    else Under the limit
+        A->>DB: SELECT user WHERE username = lower(:username)
+        A->>A: Verify the password with Argon2id (against a dummy hash when there is no user)
+        alt Unknown username or wrong password
+            A->>DB: INSERT INTO login_attempts (username, ip, at)
+            A-->>W: 401 { code: INVALID_CREDENTIALS }
+            W-->>U: "Incorrect username or password.", the form stays
+        else Password matches
+            A->>A: Sign the access token (JWT HS256, sub = user id, 15 minutes)
+            A->>DB: INSERT the refresh token's hash, a new family, 30 days
+            A-->>W: 200 { accessToken }, Set-Cookie refresh_token (HttpOnly, SameSite=Strict)
+            W->>A: GET /users/me (Authorization: Bearer accessToken)
+            A-->>W: 200 User { id, username, name }
+            W-->>U: Open the page they asked for, or the home page
+        end
+    end
+```
+
+## Notes
+
+- The unknown-username branch still checks a dummy hash, so both failures take the same time and return the same error: nobody can probe which usernames exist.
+- The access token lives only in the web's memory; JavaScript can never read the refresh token.
+- The mobile app sends `client: "mobile"` and gets `refreshToken` in the body instead of the cookie.
+- Failed attempts are counted in Postgres because v1 has no Redis; old rows are deleted as new ones are written.

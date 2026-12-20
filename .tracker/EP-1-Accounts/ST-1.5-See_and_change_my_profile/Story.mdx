@@ -1,0 +1,15 @@
+**As a** signed-in user
+**I want** to see my username and display name, and change my display name
+**So that** the app shows me as I want to be shown
+
+## Behaviour
+- The home page greets the user by display name and shows their username.
+- The API lets a signed-in user read their own profile and change their display name (1 to 100 characters).
+- The username cannot be changed.
+
+## Edge cases
+- A display name that is empty or longer than 100 characters is refused.
+- The profile never contains the password or anything derived from it.
+
+## Out of scope
+- A page in the web for changing the display name: v1 offers it in the API only.

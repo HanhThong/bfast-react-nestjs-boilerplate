@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push cancels the run of the one it replaces.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  app-service:
+    name: app-service
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm install --global pnpm@12.18.0
+      - run: pnpm install --frozen-lockfile
+      - name: Lint, types, unit tests, build
+        working-directory: services/app-service
+        run: pnpm lint && pnpm typecheck && pnpm test && pnpm build
+      # A real PostgreSQL through Testcontainers, migrated.
+      - name: API tests
+        working-directory: services/app-service
+        run: pnpm test:e2e
+
+  web-client:
+    name: web-client
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: services/web-client
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm install --global pnpm@12.18.0
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+
+  # The web app on the whole stack, as BFAST runs it: one Playwright test per test case in .tracker/.
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm install --global pnpm@12.18.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --dir e2e typecheck
+      - run: pnpm --dir e2e exec playwright install --with-deps chromium
+      - name: Start the stack
+        run: docker compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d --build --wait
+      - run: pnpm --dir e2e test
+      - name: Evidence of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-evidence
+          path: |
+            e2e/evidence/
+            e2e/test-results/
+      - name: Stack logs
+        if: failure()
+        run: docker compose -f docker-compose.yaml -f docker-compose.dev.yaml logs
+

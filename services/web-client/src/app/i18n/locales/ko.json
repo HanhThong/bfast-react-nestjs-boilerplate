@@ -1,0 +1,80 @@
+{
+  "action": {
+    "busy": "잠시 기다려 주세요…",
+    "hide": "비밀번호 숨기기",
+    "show": "비밀번호 표시",
+    "signIn": "로그인",
+    "signOut": "로그아웃",
+    "signUp": "계정 만들기"
+  },
+  "errors": {
+    "INTERNAL_ERROR": "서버에 문제가 발생했습니다. 다시 시도하세요.",
+    "INVALID_CREDENTIALS": "사용자 이름 또는 비밀번호가 올바르지 않습니다.",
+    "INVALID_REFRESH_TOKEN": "세션이 만료되었습니다. 다시 로그인하세요.",
+    "NETWORK": "연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요.",
+    "NOT_FOUND": "찾으시는 항목을 찾을 수 없습니다.",
+    "TOO_MANY_LOGIN_ATTEMPTS": "시도 횟수가 너무 많습니다. 15분 후에 다시 시도하세요.",
+    "UNAUTHORIZED": "계속하려면 로그인하세요.",
+    "UNKNOWN": "문제가 발생했습니다. 다시 시도하세요.",
+    "USERNAME_TAKEN": "이미 사용 중인 사용자 이름입니다.",
+    "VALIDATION_FAILED": "표시된 항목을 확인하세요.",
+    "WRONG_PASSWORD": "현재 비밀번호가 올바르지 않습니다."
+  },
+  "field": {
+    "confirm": "비밀번호 확인",
+    "name": "표시 이름",
+    "nameHint": "인사할 때 사용하는 이름입니다",
+    "password": "비밀번호",
+    "passwordHint": "8자 이상",
+    "username": "사용자 이름",
+    "usernameHint": "3–32자: a–z, 0–9, 마침표, 밑줄"
+  },
+  "home": {
+    "displayName": "표시 이름",
+    "emptyBody": "앱의 첫 번째 기능이 여기에 표시됩니다.",
+    "emptyTitle": "아직 아무것도 없습니다",
+    "greeting": "{{name}}님, 환영합니다",
+    "loadingProfile": "프로필을 불러오는 중…",
+    "profile": "프로필",
+    "subtitle": "로그인되어 있습니다.",
+    "title": "홈",
+    "username": "사용자 이름"
+  },
+  "lang": {
+    "label": "언어"
+  },
+  "menu": {
+    "account": "계정",
+    "settings": "설정"
+  },
+  "session": {
+    "ended": "세션이 만료되었습니다. 다시 로그인하세요.",
+    "restoring": "세션을 복원하는 중…"
+  },
+  "signIn": {
+    "continue": "계속하려면 로그인하세요.",
+    "noAccount": "계정이 없으신가요?",
+    "subtitle": "다시 오신 것을 환영합니다.",
+    "title": "로그인",
+    "toSignUp": "회원가입"
+  },
+  "signOut": {
+    "done": "로그아웃되었습니다."
+  },
+  "signUp": {
+    "haveAccount": "이미 계정이 있으신가요?",
+    "title": "계정 만들기",
+    "toSignIn": "로그인"
+  },
+  "valid": {
+    "mismatch": "비밀번호가 일치하지 않습니다.",
+    "nameLong": "100자 이하여야 합니다.",
+    "nameRequired": "표시 이름을 입력하세요.",
+    "passwordLong": "128자 이하여야 합니다.",
+    "passwordRequired": "비밀번호를 입력하세요.",
+    "passwordShort": "8자 이상이어야 합니다.",
+    "usernameChars": "a–z, 0–9, 마침표, 밑줄만 사용할 수 있습니다.",
+    "usernameLength": "3–32자여야 합니다.",
+    "usernameRequired": "사용자 이름을 입력하세요."
+  }
+}

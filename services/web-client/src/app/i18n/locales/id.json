@@ -1,0 +1,80 @@
+{
+  "action": {
+    "busy": "Harap tunggu…",
+    "hide": "Sembunyikan kata sandi",
+    "show": "Tampilkan kata sandi",
+    "signIn": "Masuk",
+    "signOut": "Keluar",
+    "signUp": "Buat akun"
+  },
+  "errors": {
+    "INTERNAL_ERROR": "Terjadi masalah di sisi kami. Silakan coba lagi.",
+    "INVALID_CREDENTIALS": "Nama pengguna atau kata sandi salah.",
+    "INVALID_REFRESH_TOKEN": "Sesi Anda telah berakhir. Silakan masuk lagi.",
+    "NETWORK": "Tidak dapat terhubung. Periksa koneksi Anda lalu coba lagi.",
+    "NOT_FOUND": "Yang Anda cari tidak ditemukan.",
+    "TOO_MANY_LOGIN_ATTEMPTS": "Terlalu banyak percobaan. Coba lagi dalam 15 menit.",
+    "UNAUTHORIZED": "Silakan masuk untuk melanjutkan.",
+    "UNKNOWN": "Terjadi kesalahan. Silakan coba lagi.",
+    "USERNAME_TAKEN": "Nama pengguna ini sudah dipakai.",
+    "VALIDATION_FAILED": "Periksa kolom yang ditandai.",
+    "WRONG_PASSWORD": "Kata sandi saat ini salah."
+  },
+  "field": {
+    "confirm": "Konfirmasi kata sandi",
+    "name": "Nama tampilan",
+    "nameHint": "Nama untuk menyapa Anda",
+    "password": "Kata sandi",
+    "passwordHint": "Minimal 8 karakter",
+    "username": "Nama pengguna",
+    "usernameHint": "3–32 karakter: a–z, 0–9, titik, garis bawah"
+  },
+  "home": {
+    "displayName": "Nama tampilan",
+    "emptyBody": "Fitur pertama aplikasi Anda akan ada di sini.",
+    "emptyTitle": "Belum ada apa-apa",
+    "greeting": "Selamat datang, {{name}}",
+    "loadingProfile": "Memuat profil…",
+    "profile": "Profil",
+    "subtitle": "Anda sudah masuk.",
+    "title": "Beranda",
+    "username": "Nama pengguna"
+  },
+  "lang": {
+    "label": "Bahasa"
+  },
+  "menu": {
+    "account": "Akun",
+    "settings": "Pengaturan"
+  },
+  "session": {
+    "ended": "Sesi Anda telah berakhir. Silakan masuk lagi.",
+    "restoring": "Memulihkan sesi Anda…"
+  },
+  "signIn": {
+    "continue": "Masuk untuk melanjutkan.",
+    "noAccount": "Belum punya akun?",
+    "subtitle": "Selamat datang kembali.",
+    "title": "Masuk",
+    "toSignUp": "Daftar"
+  },
+  "signOut": {
+    "done": "Anda telah keluar."
+  },
+  "signUp": {
+    "haveAccount": "Sudah punya akun?",
+    "title": "Buat akun",
+    "toSignIn": "Masuk"
+  },
+  "valid": {
+    "mismatch": "Kata sandi tidak cocok.",
+    "nameLong": "Maksimal 100 karakter.",
+    "nameRequired": "Masukkan nama tampilan.",
+    "passwordLong": "Maksimal 128 karakter.",
+    "passwordRequired": "Masukkan kata sandi.",
+    "passwordShort": "Minimal 8 karakter.",
+    "usernameChars": "Hanya a–z, 0–9, titik, dan garis bawah.",
+    "usernameLength": "Harus 3–32 karakter.",
+    "usernameRequired": "Masukkan nama pengguna."
+  }
+}

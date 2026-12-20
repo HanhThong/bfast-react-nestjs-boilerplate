@@ -1,0 +1,10 @@
+## Preconditions
+An account signed in twice through the API: this device and another device.
+
+## Steps
+1. Change the password with this device's access token.
+2. Renew the other device's session.
+3. Renew this device's session, then read the profile with the new access token.
+
+## Expected result
+The change answers 204. The other device's renewal answers 401 `INVALID_REFRESH_TOKEN`; this device's answers 200 and its profile request 200.

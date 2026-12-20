@@ -1,0 +1,4 @@
+**Given** a visitor is on the sign-up page
+**When** they enter a password of 7 characters
+**Then** the form says a password needs at least 8 characters and sends nothing
+**And** the API refuses a password shorter than 8 or longer than 128 characters with `VALIDATION_FAILED`

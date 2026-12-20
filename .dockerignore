@@ -1,0 +1,24 @@
+# Images are built from the project root: keep out what no image needs.
+.git
+.bfast
+.claude
+.github
+.local
+.tracker
+.vscode
+e2e
+# Agent skills and instructions, at the root and in each service
+**/.agents
+**/.claude
+**/AGENTS.md
+**/CLAUDE.md
+**/node_modules
+**/.venv
+**/__pycache__
+**/dist
+**/target
+**/coverage
+**/*.tsbuildinfo
+**/*.log
+**/.env
+**/.env.*

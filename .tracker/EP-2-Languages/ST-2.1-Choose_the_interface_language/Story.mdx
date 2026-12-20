@@ -1,0 +1,16 @@
+**As a** user
+**I want** to choose the language of the app on every page
+**So that** I can use the app in the language I read best
+
+## Behaviour
+- Before signing in, the top bar shows only the current language's flag; clicking it opens the list.
+- After signing in, the language is in the account menu under Settings, and the list opens inside the menu.
+- The list shows each of the eight languages with its flag and its own name, and marks the current one.
+- The menu works with the keyboard: arrow keys move, Enter chooses, Escape closes.
+- Switching changes every text on the page at once, without reloading, including the page title.
+- The choice is kept in this browser.
+- A first visit uses the browser's language when the app has it, and Vietnamese otherwise.
+
+## Edge cases
+- An error is showing on a form when the language changes: it is shown in the new language.
+- The browser asks for a language the app does not have.

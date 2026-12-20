@@ -1,0 +1,80 @@
+{
+  "action": {
+    "busy": "Vui lòng chờ…",
+    "hide": "Ẩn mật khẩu",
+    "show": "Hiện mật khẩu",
+    "signIn": "Đăng nhập",
+    "signOut": "Đăng xuất",
+    "signUp": "Tạo tài khoản"
+  },
+  "errors": {
+    "INTERNAL_ERROR": "Hệ thống gặp sự cố. Vui lòng thử lại.",
+    "INVALID_CREDENTIALS": "Sai tên đăng nhập hoặc mật khẩu.",
+    "INVALID_REFRESH_TOKEN": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+    "NETWORK": "Không thể kết nối. Hãy kiểm tra mạng và thử lại.",
+    "NOT_FOUND": "Không tìm thấy nội dung bạn cần.",
+    "TOO_MANY_LOGIN_ATTEMPTS": "Bạn đã thử quá nhiều lần. Hãy thử lại sau 15 phút.",
+    "UNAUTHORIZED": "Vui lòng đăng nhập để tiếp tục.",
+    "UNKNOWN": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+    "USERNAME_TAKEN": "Tên đăng nhập này đã được sử dụng.",
+    "VALIDATION_FAILED": "Vui lòng kiểm tra các trường được đánh dấu.",
+    "WRONG_PASSWORD": "Mật khẩu hiện tại không đúng."
+  },
+  "field": {
+    "confirm": "Xác nhận mật khẩu",
+    "name": "Tên hiển thị",
+    "nameHint": "Tên dùng để chào bạn",
+    "password": "Mật khẩu",
+    "passwordHint": "Ít nhất 8 ký tự",
+    "username": "Tên đăng nhập",
+    "usernameHint": "3–32 ký tự: a–z, 0–9, dấu chấm và gạch dưới"
+  },
+  "home": {
+    "displayName": "Tên hiển thị",
+    "emptyBody": "Tính năng đầu tiên của ứng dụng sẽ nằm ở đây.",
+    "emptyTitle": "Chưa có gì ở đây",
+    "greeting": "Chào mừng, {{name}}",
+    "loadingProfile": "Đang tải hồ sơ…",
+    "profile": "Hồ sơ",
+    "subtitle": "Bạn đã đăng nhập.",
+    "title": "Trang chủ",
+    "username": "Tên đăng nhập"
+  },
+  "lang": {
+    "label": "Ngôn ngữ"
+  },
+  "menu": {
+    "account": "Tài khoản",
+    "settings": "Cài đặt"
+  },
+  "session": {
+    "ended": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+    "restoring": "Đang khôi phục phiên đăng nhập…"
+  },
+  "signIn": {
+    "continue": "Đăng nhập để tiếp tục.",
+    "noAccount": "Chưa có tài khoản?",
+    "subtitle": "Chào mừng bạn trở lại.",
+    "title": "Đăng nhập",
+    "toSignUp": "Đăng ký"
+  },
+  "signOut": {
+    "done": "Bạn đã đăng xuất."
+  },
+  "signUp": {
+    "haveAccount": "Đã có tài khoản?",
+    "title": "Tạo tài khoản",
+    "toSignIn": "Đăng nhập"
+  },
+  "valid": {
+    "mismatch": "Mật khẩu không khớp.",
+    "nameLong": "Tối đa 100 ký tự.",
+    "nameRequired": "Nhập tên hiển thị.",
+    "passwordLong": "Tối đa 128 ký tự.",
+    "passwordRequired": "Nhập mật khẩu.",
+    "passwordShort": "Phải có ít nhất 8 ký tự.",
+    "usernameChars": "Chỉ dùng a–z, 0–9, dấu chấm và gạch dưới.",
+    "usernameLength": "Phải có 3–32 ký tự.",
+    "usernameRequired": "Nhập tên đăng nhập."
+  }
+}

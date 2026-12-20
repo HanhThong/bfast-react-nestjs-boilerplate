@@ -1,0 +1,80 @@
+{
+  "action": {
+    "busy": "お待ちください…",
+    "hide": "パスワードを隠す",
+    "show": "パスワードを表示",
+    "signIn": "ログイン",
+    "signOut": "ログアウト",
+    "signUp": "アカウントを作成"
+  },
+  "errors": {
+    "INTERNAL_ERROR": "サーバーで問題が発生しました。もう一度お試しください。",
+    "INVALID_CREDENTIALS": "ユーザー名またはパスワードが正しくありません。",
+    "INVALID_REFRESH_TOKEN": "セッションの有効期限が切れました。もう一度ログインしてください。",
+    "NETWORK": "接続できません。ネットワークを確認して、もう一度お試しください。",
+    "NOT_FOUND": "お探しのものが見つかりませんでした。",
+    "TOO_MANY_LOGIN_ATTEMPTS": "試行回数が多すぎます。15分後にもう一度お試しください。",
+    "UNAUTHORIZED": "続けるにはログインしてください。",
+    "UNKNOWN": "問題が発生しました。もう一度お試しください。",
+    "USERNAME_TAKEN": "このユーザー名はすでに使われています。",
+    "VALIDATION_FAILED": "強調表示された項目を確認してください。",
+    "WRONG_PASSWORD": "現在のパスワードが正しくありません。"
+  },
+  "field": {
+    "confirm": "パスワード（確認）",
+    "name": "表示名",
+    "nameHint": "あいさつに使われる名前です",
+    "password": "パスワード",
+    "passwordHint": "8文字以上",
+    "username": "ユーザー名",
+    "usernameHint": "3〜32文字：a–z、0–9、ドット、アンダースコア"
+  },
+  "home": {
+    "displayName": "表示名",
+    "emptyBody": "アプリの最初の機能はここに表示されます。",
+    "emptyTitle": "まだ何もありません",
+    "greeting": "ようこそ、{{name}}さん",
+    "loadingProfile": "プロフィールを読み込んでいます…",
+    "profile": "プロフィール",
+    "subtitle": "ログインしています。",
+    "title": "ホーム",
+    "username": "ユーザー名"
+  },
+  "lang": {
+    "label": "言語"
+  },
+  "menu": {
+    "account": "アカウント",
+    "settings": "設定"
+  },
+  "session": {
+    "ended": "セッションの有効期限が切れました。もう一度ログインしてください。",
+    "restoring": "セッションを復元しています…"
+  },
+  "signIn": {
+    "continue": "続けるにはログインしてください。",
+    "noAccount": "アカウントをお持ちでない方",
+    "subtitle": "おかえりなさい。",
+    "title": "ログイン",
+    "toSignUp": "新規登録"
+  },
+  "signOut": {
+    "done": "ログアウトしました。"
+  },
+  "signUp": {
+    "haveAccount": "アカウントをお持ちの方",
+    "title": "アカウントを作成",
+    "toSignIn": "ログイン"
+  },
+  "valid": {
+    "mismatch": "パスワードが一致しません。",
+    "nameLong": "100文字以内で入力してください。",
+    "nameRequired": "表示名を入力してください。",
+    "passwordLong": "128文字以内で入力してください。",
+    "passwordRequired": "パスワードを入力してください。",
+    "passwordShort": "8文字以上で入力してください。",
+    "usernameChars": "a–z、0–9、ドット、アンダースコアのみ使用できます。",
+    "usernameLength": "3〜32文字で入力してください。",
+    "usernameRequired": "ユーザー名を入力してください。"
+  }
+}

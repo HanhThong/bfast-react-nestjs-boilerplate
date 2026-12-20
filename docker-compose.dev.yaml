@@ -1,0 +1,11 @@
+# Development: publishes the stack on this machine only.
+#   docker compose -f docker-compose.yaml -f docker-compose.dev.yaml up
+
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-30300}:5432"
+
+  nginx:
+    ports:
+      - "127.0.0.1:${CLIENT_PORT:-30600}:80"

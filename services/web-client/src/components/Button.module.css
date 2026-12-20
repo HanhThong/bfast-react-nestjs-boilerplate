@@ -1,0 +1,78 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.06s ease;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow:
+    0 1px 2px rgb(29 78 216 / 30%),
+    inset 0 1px 0 rgb(255 255 255 / 14%);
+}
+
+.primary:hover:not(:disabled),
+.primary[aria-busy='true'] {
+  background: var(--accent-strong);
+}
+
+.quiet {
+  height: var(--control-height-small);
+  padding: 0 var(--space-3);
+  font-size: 14px;
+  font-weight: 500;
+  background: transparent;
+  color: var(--text);
+}
+
+.quiet:hover:not(:disabled),
+.quiet[aria-expanded='true'] {
+  background: var(--surface-hover);
+}
+
+.block {
+  width: 100%;
+}
+
+/* A busy button keeps its label, hidden, so its width does not change. */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.button[aria-busy='true'] {
+  cursor: progress;
+}
+
+.button[aria-busy='true'] .label {
+  visibility: hidden;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}

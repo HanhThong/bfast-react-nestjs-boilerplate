@@ -1,0 +1,9 @@
+## Preconditions
+An account signed in through the API.
+
+## Steps
+1. Call `PUT /api/users/me/password` with a wrong current password.
+2. Sign in with the old password.
+
+## Expected result
+The change answers 400 with the code `WRONG_PASSWORD`. Signing in with the old password still answers 200.

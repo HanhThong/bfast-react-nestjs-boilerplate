@@ -1,0 +1,16 @@
+# One pnpm workspace for every JavaScript service, with one lockfile at the root.
+packages:
+  - services/app-service
+  - services/web-client
+  - e2e
+
+# pnpm refuses to install while a dependency's build script is undecided: list each one here.
+allowBuilds:
+  # app-service: swc compiles TypeScript for the TypeORM CLI, protobufjs and ssh2 come with Testcontainers.
+  # cpu-features is ssh2's optional speed-up, which needs a C++ toolchain: skipped.
+  '@swc/core': true
+  cpu-features: false
+  protobufjs: true
+  ssh2: true
+  # Telemetry, not needed.
+  '@scarf/scarf': false

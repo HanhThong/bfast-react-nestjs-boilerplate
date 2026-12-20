@@ -1,0 +1,9 @@
+## Preconditions
+An account with the display name `Emma Wilson`, signed in through the API.
+
+## Steps
+1. Call `PATCH /api/users/me` with the name `Emma W.`.
+2. Call `GET /api/users/me`.
+
+## Expected result
+Both answer the profile with the name `Emma W.` and the same username.

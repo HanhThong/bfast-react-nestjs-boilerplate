@@ -1,0 +1,12 @@
+# BFAST starts each environment with this override, its own project name (-p) and the port
+# variables listed in .vscode/bfast.json. The name below only names a stack started by hand.
+name: bfast-react-nestjs-agent
+
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${AGENT_POSTGRES_PORT:-40300}:5432"
+
+  nginx:
+    ports:
+      - "127.0.0.1:${AGENT_CLIENT_PORT:-40600}:80"

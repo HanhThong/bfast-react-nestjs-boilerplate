@@ -1,0 +1,62 @@
+{
+  "version": "0.2.0",
+  "trackerFolder": ".tracker",
+  "environments": {
+    "worktreesFolder": "~/.workspaces",
+    "portRangeStart": 33000,
+    "portRangeEnd": 35000,
+    "portVariables": [
+      "AGENT_CLIENT_PORT",
+      "AGENT_POSTGRES_PORT"
+    ],
+    "mainPort": "AGENT_CLIENT_PORT",
+    "composeFile": "docker-compose.yaml",
+    "composeOverrides": [
+      "docker-compose.agent.yaml"
+    ]
+  },
+  "mcp": {
+    "enabled": true,
+    "functions": [
+      "read",
+      "write",
+      "description",
+      "status",
+      "tests",
+      "scan",
+      "environments"
+    ]
+  },
+  "tests": {
+    "services": [
+      {
+        "id": "app-service",
+        "name": "app-service",
+        "folder": "services/app-service",
+        "unit": {
+          "command": "pnpm test:cov",
+          "coverage": "coverage/lcov.info",
+          "report": "test-results/unit.xml"
+        },
+        "e2e": {
+          "command": "pnpm test:e2e:cov",
+          "coverage": "coverage/e2e/lcov.info",
+          "report": "test-results/e2e.xml"
+        }
+      },
+      {
+        "id": "web-client",
+        "name": "web-client",
+        "folder": "services/web-client",
+        "unit": {
+          "command": "pnpm test:cov",
+          "coverage": "coverage/lcov.info",
+          "report": "test-results/unit.xml"
+        }
+      }
+    ],
+    "command": "pnpm --dir e2e exec playwright test --grep \"{{id}} \"",
+    "evidence": "e2e/evidence/**/{{id}}.*",
+    "concurrency": 1
+  }
+}

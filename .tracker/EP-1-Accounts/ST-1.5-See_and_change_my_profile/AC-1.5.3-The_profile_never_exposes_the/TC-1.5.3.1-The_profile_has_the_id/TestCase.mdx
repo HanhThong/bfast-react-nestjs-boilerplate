@@ -1,0 +1,8 @@
+## Preconditions
+An account signed in through the API.
+
+## Steps
+1. Call `GET /api/users/me`.
+
+## Expected result
+It answers 200 with exactly the fields `id` (a UUID), `username` and `name`: no password, hash or token.

@@ -1,0 +1,15 @@
+**As a** signed-in user
+**I want** to change my password by giving the current one
+**So that** I can replace a password that may be known to someone else
+
+## Behaviour
+- The API changes the password when the current password is right and the new one follows the password rules.
+- Every other session of the user ends; the session that made the change stays signed in.
+
+## Edge cases
+- The current password is wrong.
+- The new password breaks the 8–128 character rule.
+
+## Out of scope
+- A page in the web for changing the password: v1 offers it in the API only.
+- Resetting a forgotten password: accounts have no email in v1.

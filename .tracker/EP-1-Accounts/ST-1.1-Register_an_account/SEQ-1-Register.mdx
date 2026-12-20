@@ -1,0 +1,47 @@
+---
+title: Register
+style: sequence-diagram
+createdBy: Hanh Thong
+createdAt: 2026-12-19T15:23:46.388Z
+updatedAt: 2026-12-19T15:23:46.388Z
+---
+
+Registering on the web: the visitor fills in the sign-up form, and the web creates the account, then signs in with the same credentials, because the API's register does not sign in by itself.
+
+```mermaid
+sequenceDiagram
+    actor V as Visitor
+    participant W as web-client
+    participant A as app-service
+    participant DB as Postgres
+
+    V->>W: Fill in username, display name, password twice, press Sign up
+    W->>W: Check the form against api/openapi.yaml limits, passwords match
+    alt The form breaks a rule
+        W-->>V: Show the error under the field, send nothing
+    else The form is valid
+        W->>A: POST /auth/register { username, password, name }
+        A->>A: Validate, lower-case the username, hash the password (Argon2id)
+        A->>DB: INSERT INTO users (username, password_hash, name)
+        alt Username already taken (unique constraint)
+            DB-->>A: unique violation
+            A-->>W: 409 { code: USERNAME_TAKEN }
+            W-->>V: "This username is taken" in the chosen language
+        else Inserted
+            DB-->>A: the new user
+            A-->>W: 201 User { id, username, name }
+            W->>A: POST /auth/login { username, password }
+            A-->>W: 200 { accessToken }, Set-Cookie refresh_token (HttpOnly)
+            W->>W: Keep the access token in memory
+            W-->>V: Open the home page
+        end
+    end
+```
+
+## Notes
+
+- Every call goes through nginx at `/api/...`; nginx cuts the prefix, so app-service sees `/auth/register`.
+- A body that breaks a rule the form missed gets `400 VALIDATION_FAILED`; the web shows it by its code, never the server's `message`.
+- Register is not idempotent: a second press after a slow first answer gets `409 USERNAME_TAKEN`, so the button stays disabled while a request is in flight.
+- If register succeeds and the login after it fails (the network drops), the account exists: the web shows the sign-in page with the username filled in.
+- Spring writes `credentials` and sends the `RegisterUser` command in one transaction, so a taken username leaves no `UserRegistered` event behind.

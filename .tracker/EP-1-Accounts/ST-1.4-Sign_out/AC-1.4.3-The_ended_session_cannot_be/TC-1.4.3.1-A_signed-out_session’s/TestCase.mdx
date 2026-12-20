@@ -1,0 +1,10 @@
+## Preconditions
+An account made through the API.
+
+## Steps
+1. Sign in through the API as the mobile app.
+2. Sign out with the refresh token (`POST /api/auth/logout`).
+3. Renew with the same refresh token.
+
+## Expected result
+Signing out answers 204. The renewal answers 401 with the code `INVALID_REFRESH_TOKEN`.

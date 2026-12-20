@@ -1,0 +1,75 @@
+.page {
+  display: grid;
+  place-items: start center;
+}
+
+@media (min-width: 640px) {
+  .page {
+    padding-top: var(--space-4);
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: var(--space-8);
+  }
+}
+
+.head {
+  margin-bottom: var(--space-6);
+}
+
+.head h1 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.head p {
+  margin-top: var(--space-1);
+  color: var(--muted);
+}
+
+.notice {
+  margin-bottom: var(--space-4);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form > button[type='submit'] {
+  margin-top: var(--space-2);
+}
+
+.footer {
+  margin-top: var(--space-6);
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footer a {
+  color: var(--accent-strong);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

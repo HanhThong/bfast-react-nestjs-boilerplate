@@ -1,0 +1,37 @@
+---
+title: Sign out
+style: sequence-diagram
+createdBy: Hanh Thong
+createdAt: 2026-12-19T15:23:46.388Z
+updatedAt: 2026-12-19T15:23:46.388Z
+---
+
+Signing out on the web: the user presses Sign out on the home page, and the session behind the refresh token ends.
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant W as web-client
+    participant A as app-service
+    participant DB as Postgres
+
+    U->>W: Press Sign out
+    W->>A: POST /auth/logout (cookie refresh_token)
+    A->>A: Hash the refresh token
+    A->>DB: Find the token by its hash
+    alt Token unknown, expired or already revoked
+        A-->>W: 401 { code: INVALID_REFRESH_TOKEN }
+    else Token found
+        A->>DB: Revoke the token's whole family
+        A-->>W: 204, Set-Cookie refresh_token cleared
+    end
+    W->>W: Forget the access token and the user, whatever the answer
+    W-->>U: Open the sign-in page, replacing the home page in the history
+```
+
+## Notes
+
+- The web clears its own session even when the API fails, so a dead network never leaves a signed-in page behind.
+- The access token already issued is not revoked: it is valid until it expires, at most 15 minutes. Nothing holds it once the web forgets it.
+- Only this session ends. Other devices stay signed in; changing the password is what ends them.
+- Replacing the history entry is what keeps the Back button from showing the home page again.
